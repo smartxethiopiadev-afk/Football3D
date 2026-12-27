@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.22.1)
+project(football CXX C)
+add_library(glue STATIC ${ANDROID_NDK}/sources/android/native_app_glue/android_native_app_glue.c)
+add_library(football SHARED main.cpp)
+target_include_directories(football PRIVATE ${ANDROID_NDK}/sources/android/native_app_glue)
+target_link_options(football PRIVATE "-u" "ANativeActivity_onCreate")
+target_link_libraries(football glue android log EGL GLESv2)
